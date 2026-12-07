@@ -5,7 +5,6 @@ import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score
 
-
 LAG_COLS = ["lag1", "lag2", "lag3", "lag12"]
 EXTRA_COLS = [
     "days_in_month",
@@ -14,7 +13,6 @@ EXTRA_COLS = [
     "population",
     "rainfall_mm",
 ]
-
 
 ###取得縣市名稱
 def get_cities():
@@ -130,9 +128,9 @@ def predict_one(city, value_col, show_plot=False):
         print(f"{'=' * 70}")
         print(f"資料期間：{len(data)} 個月")
         print(f"訓練 {len(train)} 筆，測試 {len(test)} 筆")
-        print("R2：", round(score, 3))
+        print("R2:", round(score, 3))
 
-        print("\n特徵重要性（迴歸係數）：")
+        print("\n特徵重要性(迴歸係數):")
         print(importance.to_string(index=False))
 
         comparison = pd.DataFrame({
@@ -145,9 +143,7 @@ def predict_one(city, value_col, show_plot=False):
         print("\n最後 12 個月測試結果：")
         print(comparison.to_string(index=False))
 
-        print(
-            f"\n下一個月預測（{next_month:%Y-%m}）"
-        )
+        print(f"\n下一個月預測({next_month:%Y-%m})")
         print(f"{value_col} 預測值：{next_prediction:,.0f}")
 
         #####畫圖
@@ -227,7 +223,7 @@ def main():
     all_values = ["value1", "value2", "value3", "value4", "value5"]
 
     # 接收使用者輸入
-    user_input = input("你要預測的城市和value是(如果是全部請輸入all)：")
+    user_input = input("你要預測的城市和value是(如果是全部請輸入all):")
 
     # 將輸入的字串拆開
     parts = user_input.split()
@@ -269,7 +265,6 @@ def main():
     # 批次預測：輸出結果，不畫圖
     else:
         predict_many(target_cities, target_values)
-
 
 if __name__ == "__main__":
     main()
