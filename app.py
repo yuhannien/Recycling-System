@@ -1,3 +1,5 @@
+import sys
+print(sys.executable)
 from flask import Flask, jsonify, render_template, request
 
 import garbage
