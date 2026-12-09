@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}回收量預測{% endblock %}
+{% block content %}
+<h1>回收量預測</h1>
+<p class="lead">選擇縣市和指標，系統會用過去的資料測試預測準確度，並預測下個月的數值。</p>
+
+<div class="controls">
+  <label>縣市<select id="city"></select></label>
+  <label>指標<select id="value"></select></label>
+  <button id="go" type="button">開始預測</button>
+</div>
+<div id="error" class="error hidden" role="alert"></div>
+
+<section id="out" class="hidden" aria-live="polite">
+  <div class="stats">
+    <div class="stat next"><small id="nextLabel"></small><b id="nextVal"></b></div>
+    <div class="stat"><small>R²（越接近 1 越準）</small><b id="r2"></b></div>
+    <div class="stat"><small>使用資料</small><b id="months"></b></div>
+  </div>
+  <div class="panel">
+    <h2>最後 12 個月：實際 vs 預測</h2>
+    <div class="chartbox"><canvas id="chart"></canvas></div>
+  </div>
+  <div class="cols">
+    <div class="panel scroll">
+      <h2>逐月比較</h2>
+      <table id="rows"></table>
+    </div>
+    <div class="panel scroll">
+      <h2>各特徵的迴歸係數</h2>
+      <table id="coefs"></table>
+      <p class="note" id="dropped"></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+let chart;
+
+const FEATURE_ZH = {lag1:'上月', lag2:'前 2 個月', lag3:'前 3 個月', lag12:'去年同月',
+  days_in_month:'當月天數', avg_temp_c:'平均氣溫', holiday_days:'假日天數', population:'人口', rainfall_mm:'降雨量'};
+
+function showError(msg){ $('error').textContent = msg; $('error').classList.remove('hidden'); $('out').classList.add('hidden'); }
+
+async function init(){
+  try {
+    const res = await fetch('/api/options'); const d = await res.json();
+    if (!res.ok) return showError(d.error);
+    $('city').innerHTML = d.cities.map(c => `<option>${c}</option>`).join('');
+    $('value').innerHTML = d.values.map(v => `<option value="${v.id}">${v.name}</option>`).join('');
+  } catch { showError('連不到伺服器，請確認網站正在執行'); }
+}
+
+async function run(){
+  $('error').classList.add('hidden');
+  $('go').disabled = true; $('go').textContent = '預測中…';
+  try {
+    const q = new URLSearchParams({city:$('city').value, value:$('value').value});
+    const res = await fetch('/api/forecast?' + q); const d = await res.json();
+    if (!res.ok) return showError(d.error || '預測失敗');
+    render(d);
+  } catch { showError('連不到伺服器，請確認網站正在執行'); }
+  finally { $('go').disabled = false; $('go').textContent = '開始預測'; }
+}
+
+function render(d){
+  $('nextLabel').textContent = d.city + ' ' + d.next_month + ' 預測值';
+  $('nextVal').textContent = fmt(d.next_prediction);
+  $('r2').textContent = d.r2.toFixed(3);
+  $('months').textContent = d.months + ' 個月';
+
+  const labels = d.rows.map(r => r.month);
+  const css = getComputedStyle(document.documentElement);
+  if (chart) chart.destroy();
+  chart = new Chart($('chart'), {
+    type:'line',
+    data:{labels, datasets:[
+      {label:'實際', data:d.rows.map(r=>r.actual), borderColor:css.getPropertyValue('--ink').trim(), backgroundColor:css.getPropertyValue('--ink').trim(), tension:.25},
+      {label:'預測', data:d.rows.map(r=>r.predicted), borderColor:css.getPropertyValue('--teal').trim(), backgroundColor:css.getPropertyValue('--teal').trim(), borderDash:[6,4], tension:.25}
+    ]},
+    options:{responsive:true, maintainAspectRatio:false,
+      scales:{y:{ticks:{callback:v=>v.toLocaleString('en-US')}}},
+      plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+'：'+fmt(c.parsed.y)}}}}
+  });
+
+  $('rows').innerHTML = '<tr><th>月份</th><th>實際</th><th>預測</th><th>沿用上月</th><th>沿用去年同月</th></tr>' +
+    d.rows.map(r => `<tr><td>${r.month}</td><td>${fmt(r.actual)}</td><td>${fmt(r.predicted)}</td><td>${fmt(r.lag1)}</td><td>${fmt(r.lag12)}</td></tr>`).join('');
+  $('coefs').innerHTML = '<tr><th>特徵</th><th>係數</th></tr>' +
+    d.coefficients.map(c => `<tr><td>${FEATURE_ZH[c.feature]||c.feature}</td><td>${c.coef.toFixed(3)}</td></tr>`).join('');
+  $('dropped').textContent = d.dropped_features.length
+    ? '此縣市缺少「' + d.dropped_features.map(f => FEATURE_ZH[f]||f).join('、') + '」的資料，預測時未使用。' : '';
+  $('out').classList.remove('hidden');
+}
+
+$('go').addEventListener('click', run);
+init();
+</script>
+{% endblock %}

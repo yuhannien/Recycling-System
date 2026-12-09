@@ -1,0 +1,73 @@
+:root{
+  --pulp:#EDF0EA; --surface:#F8FAF7; --ink:#1F2B27; --muted:#5B6862;
+  --teal:#0E6B5A; --teal-dark:#0A5143; --amber:#D9A21B; --line:#C8D0C9; --err:#A8321F;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:4rem}
+body{margin:0;background:var(--pulp);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.7;font-size:16px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:0 auto;padding:0 20px;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.1rem;padding:14px 0;letter-spacing:.02em}
+nav{display:flex;gap:4px}
+nav a{padding:16px 14px 13px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--teal);border-bottom-color:var(--teal);font-weight:700}
+a:focus-visible,button:focus-visible,select:focus-visible,.drop:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:36px 20px 64px}
+h1{font-size:1.75rem;margin:0 0 6px;line-height:1.3}
+.lead{color:var(--muted);margin:0 0 28px;max-width:60ch}
+h2{font-size:1.1rem;margin:0 0 12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px}
+
+button,.btn{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:6px;
+  padding:10px 22px;cursor:pointer;min-height:44px}
+button:hover{background:var(--teal-dark)}
+button:disabled{background:#8FA39C;cursor:wait}
+select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;
+  color:var(--ink);min-height:44px;min-width:150px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+.controls{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:24px}
+
+.drop{border:2px dashed var(--line);border-radius:6px;background:var(--surface);padding:44px 20px;
+  text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--teal);background:#fff}
+.drop strong{display:block;font-size:1.1rem;margin-bottom:4px}
+.drop span{color:var(--muted);font-size:.92rem}
+
+.result{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;margin-top:24px;align-items:start}
+.result img{width:100%;border-radius:6px;border:1px solid var(--line);display:block;background:#fff}
+.top{margin:0 0 2px;font-size:2.4rem;font-weight:700;line-height:1.2;color:var(--teal)}
+.topen{color:var(--muted);margin:0 0 4px}
+.conf{margin:0 0 20px;font-size:1.05rem}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bars li{display:grid;grid-template-columns:7.5em 1fr 4.2em;gap:10px;align-items:center;font-size:.95rem}
+.track{height:12px;background:#DDE3DD;border-radius:6px;overflow:hidden}
+.fill{height:100%;background:#9DB3AB;border-radius:6px}
+.bars li.first .fill{background:var(--teal)}
+.bars li.first{font-weight:700}
+.pct{text-align:right;font-variant-numeric:tabular-nums}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.stat small{color:var(--muted);display:block}
+.stat b{font-size:1.6rem;font-variant-numeric:tabular-nums}
+.stat.next{border-color:var(--amber);border-width:2px}
+.chartbox{position:relative;height:340px}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500}
+.note{color:var(--muted);font-size:.9rem;margin-top:10px}
+.error{color:var(--err);font-weight:700;margin-top:16px}
+.hidden{display:none}
+@media (max-width:760px){
+  .result,.cols{grid-template-columns:1fr}
+  .top{font-size:2rem}
+  .bars li{grid-template-columns:6em 1fr 3.8em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
