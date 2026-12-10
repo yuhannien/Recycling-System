@@ -9,11 +9,11 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024  # 上傳上限 8 MB
 
 VALUE_LABELS = {
-    "value1": "value1",
-    "value2": "value2",
-    "value3": "value3",
-    "value4": "value4",
-    "value5": "value5",
+    "value1": "總計",
+    "value2": "紙類及紙製品",
+    "value3": "金屬類",
+    "value4": "塑膠及橡膠製品",
+    "value5": "玻璃製品",
 }
 
 
