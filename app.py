@@ -8,7 +8,6 @@ import recycling
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024  # 上傳上限 8 MB
 
-# 想顯示成中文名稱，改這裡即可（左邊是資料欄位名）
 VALUE_LABELS = {
     "value1": "value1",
     "value2": "value2",
@@ -20,6 +19,13 @@ VALUE_LABELS = {
 
 @app.route("/")
 def home():
+    # 主頁：系統介紹
+    return render_template("home.html", page="home")
+
+
+@app.route("/garbage")
+def garbage_page():
+    # 垃圾辨識（原本在 "/"，現在搬到 /garbage）
     return render_template("garbage.html", page="garbage")
 
 
