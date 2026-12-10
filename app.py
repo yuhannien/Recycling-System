@@ -39,7 +39,7 @@ def options():
     try:
         cities = recycling.get_cities()
     except FileNotFoundError:
-        return jsonify(error="找不到 data/回收量的數據2.0.csv"), 500
+        return jsonify(error="找不到 回收量的數據2.0.csv"), 500
     return jsonify(
         cities=cities,
         values=[{"id": v, "name": VALUE_LABELS.get(v, v)} for v in recycling.VALUE_COLS],
