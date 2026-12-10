@@ -69,6 +69,8 @@ function render(list){
     bars.appendChild(li);
   });
   result.classList.remove('hidden');
+  result.after(drop);   // 新增：把上傳框搬到結果下方
 }
+
 </script>
 {% endblock %}

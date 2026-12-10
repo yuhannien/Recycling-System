@@ -11,14 +11,14 @@
 </head>
 <body>
   <header>
-    <div class="bar">
-      <div class="brand">回收系統</div>
-      <nav aria-label="主選單">
-        <a href="{{ url_for('home') }}" {% if page == 'garbage' %}aria-current="page"{% endif %}>垃圾辨識</a>
-        <a href="{{ url_for('forecast') }}" {% if page == 'forecast' %}aria-current="page"{% endif %}>回收量預測</a>
-      </nav>
-    </div>
-  </header>
+  <div class="bar">
+    <a class="brand" href="{{ url_for('home') }}" style="color:inherit;text-decoration:none">回收系統</a>
+    <nav aria-label="主選單">
+      <a href="{{ url_for('garbage_page') }}" {% if page == 'garbage' %}aria-current="page"{% endif %}>垃圾辨識</a>
+      <a href="{{ url_for('forecast') }}" {% if page == 'forecast' %}aria-current="page"{% endif %}>回收量預測</a>
+    </nav>
+  </div>
+</header>
   <main>{% block content %}{% endblock %}</main>
   {% block scripts %}{% endblock %}
 </body>

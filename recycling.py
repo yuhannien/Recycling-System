@@ -6,7 +6,7 @@ import pandas as pd
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score
 
-CSV_PATH = Path(__file__).resolve().parent / "data" / "回收量的數據2.0.csv"
+CSV_PATH = Path(__file__).resolve().parent / "回收量的數據2.0.csv"
 LAG_COLS = ["lag1", "lag2", "lag3", "lag12"]
 EXTRA_COLS = ["days_in_month", "avg_temp_c", "holiday_days", "population", "rainfall_mm"]
 VALUE_COLS = ["value1", "value2", "value3", "value4", "value5"]

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}主頁{% endblock %}
+{% block content %}
+<div class="home">
+  <h1>回收系統</h1>
+  <p class="lead">這個系統結合影像辨識與資料預測，協助你分辨垃圾種類，並了解各縣市的回收量趨勢。</p>
+
+  <h2>系統功能</h2>
+  <section class="features">
+    <ul>
+      <li><b>垃圾辨識</b>上傳一張垃圾照片，系統會判斷它屬於哪一類，並列出每一類的可能性。</li>
+      <li><b>回收量預測</b>選擇縣市與指標，系統會用過去資料測試準確度，並預測下個月的回收量。</li>
+    </ul>
+  </section>
+
+  <p class="hint">請從右上角選擇要使用的功能。</p>
+</div>
+{% endblock %}
