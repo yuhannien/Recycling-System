@@ -1,7 +1,0 @@
-pandas
-scikit-learn
-matplotlib
-seaborn
-scikit-learn
-ipykernel
-flask
