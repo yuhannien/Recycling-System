@@ -10,9 +10,15 @@ ML3.5 lag*4 + feature-A/C
 ML3.6 lag*4 + feature-B/C
 ML3.7 lag*4 + feature-A/B/C
 
-# lag*1 ~ lag*12
-# lag*12 + feature-A/B/C
+# lag*1 ~ lag*12 ML1.1~
+# lag*12 + feature-A/B/C ML2.2~
 
 
 ML1.0 => ML2.0 => ML3.1~3.7
-ML1.0 => ML2.2 => ML2.1
+ML1.0 => ML2.2 => ML2.1 => ML2.2~
+ML1.0 => ML1.1
+compare different data cause ending
+
+#LSTM
+#GPT 現象詢問/資料多導致偏差更明顯
+先給結果+創圖表 再回去講資料長甚麼樣
