@@ -1,0 +1,18 @@
+ML1.0 lag*4
+ML2.0 lag*4 + feature*5
+ML2.1 lag*12 + feature*5
+ML2.2 lag*12
+ML3.1 lag*4 + feature-A
+ML3.2 lag*4 + feature-B
+ML3.3 lag*4 + feature-C
+ML3.4 lag*4 + feature-A/B
+ML3.5 lag*4 + feature-A/C
+ML3.6 lag*4 + feature-B/C
+ML3.7 lag*4 + feature-A/B/C
+
+# lag*1 ~ lag*12
+# lag*12 + feature-A/B/C
+
+
+ML1.0 => ML2.0 => ML3.1~3.7
+ML1.0 => ML2.2 => ML2.1
