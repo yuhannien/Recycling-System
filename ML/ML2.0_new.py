@@ -7,13 +7,7 @@ from sklearn.metrics import r2_score
 
 
 LAG_COLS = ["lag1", "lag2", "lag3", "lag12"]
-EXTRA_COLS = [
-    "days_in_month",
-    "avg_temp_c",
-    "holiday_days",
-    "population",
-    "rainfall_mm",
-]
+
 
 ### 資料處理，傳入ex.: "台北市", "value1"
 def prepare_data(city, value_col):
