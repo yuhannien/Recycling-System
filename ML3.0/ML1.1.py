@@ -6,7 +6,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score
 
 
-LAG_COLS = ["lag1"]
+LAG_COLS = ["lag1","lag2"]
 EXTRA_COLS = []
 
 ### 資料處理，傳入ex.: "台北市", "value1"
