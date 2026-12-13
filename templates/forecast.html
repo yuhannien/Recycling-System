@@ -76,12 +76,13 @@ function render(d){
 
   const labels = d.rows.map(r => r.month);
   const css = getComputedStyle(document.documentElement);
+  const ink = css.getPropertyValue('--ink').trim(), amber = css.getPropertyValue('--amber').trim();
   if (chart) chart.destroy();
   chart = new Chart($('chart'), {
     type:'line',
     data:{labels, datasets:[
-      {label:'實際', data:d.rows.map(r=>r.actual), borderColor:css.getPropertyValue('--ink').trim(), backgroundColor:css.getPropertyValue('--ink').trim(), tension:.25},
-      {label:'預測', data:d.rows.map(r=>r.predicted), borderColor:css.getPropertyValue('--teal').trim(), backgroundColor:css.getPropertyValue('--teal').trim(), borderDash:[6,4], tension:.25}
+      {label:'實際', data:d.rows.map(r=>r.actual), borderColor:ink, backgroundColor:ink, tension:.25},
+      {label:'預測', data:d.rows.map(r=>r.predicted), borderColor:amber, backgroundColor:amber, borderDash:[6,4], tension:.25}
     ]},
     options:{responsive:true, maintainAspectRatio:false,
       scales:{y:{ticks:{callback:v=>v.toLocaleString('en-US')}}},

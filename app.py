@@ -1,5 +1,3 @@
-import sys
-print(sys.executable)
 from flask import Flask, jsonify, render_template, request
 
 import garbage
@@ -19,13 +17,11 @@ VALUE_LABELS = {
 
 @app.route("/")
 def home():
-    # 主頁：系統介紹
     return render_template("home.html", page="home")
 
 
 @app.route("/garbage")
 def garbage_page():
-    # 垃圾辨識（原本在 "/"，現在搬到 /garbage）
     return render_template("garbage.html", page="garbage")
 
 

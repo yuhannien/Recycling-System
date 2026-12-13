@@ -4,13 +4,6 @@
 <h1>垃圾辨識</h1>
 <p class="lead">上傳一張垃圾的照片，系統會判斷它屬於哪一類，並列出每一類的可能性。</p>
 
-<div class="drop" id="drop" tabindex="0" role="button" aria-label="選擇或拖曳圖片">
-  <strong>選擇圖片，或把圖片拖到這裡</strong>
-  <span>支援 JPG、PNG、WebP，大小在 8 MB 以內</span>
-</div>
-<input type="file" id="file" accept="image/*" class="hidden">
-<div id="error" class="error hidden" role="alert"></div>
-
 <section id="result" class="result hidden" aria-live="polite">
   <img id="preview" alt="你上傳的圖片">
   <div>
@@ -20,6 +13,13 @@
     <ul class="bars" id="bars"></ul>
   </div>
 </section>
+
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="選擇或拖曳圖片">
+  <strong>選擇圖片，或把圖片拖到這裡</strong>
+  <span>支援 JPG、PNG、WebP，大小在 8 MB 以內</span>
+</div>
+<input type="file" id="file" accept="image/*" class="hidden">
+<div id="error" class="error hidden" role="alert"></div>
 {% endblock %}
 
 {% block scripts %}
@@ -28,6 +28,7 @@ const drop = document.getElementById('drop');
 const input = document.getElementById('file');
 const errBox = document.getElementById('error');
 const result = document.getElementById('result');
+const label = drop.querySelector('strong');
 
 function showError(msg){ errBox.textContent = msg; errBox.classList.remove('hidden'); result.classList.add('hidden'); }
 
@@ -41,24 +42,23 @@ input.addEventListener('change', () => { if (input.files[0]) run(input.files[0])
 async function run(file){
   errBox.classList.add('hidden');
   if (!file.type.startsWith('image/')) return showError('請選擇圖片檔案');
-  document.getElementById('conf').textContent =
-  '可能性 ' + (top.probability*100).toFixed(1) + '%　｜　' + top.model;
+  document.getElementById('preview').src = URL.createObjectURL(file);
   const fd = new FormData(); fd.append('image', file);
-  drop.querySelector('strong').textContent = '辨識中…';
+  label.textContent = '辨識中…';
   try {
     const res = await fetch('/api/garbage', { method:'POST', body: fd });
     const data = await res.json();
     if (!res.ok) return showError(data.error || '辨識失敗');
     render(data.results);
   } catch { showError('連不到伺服器，請確認網站正在執行'); }
-  finally { drop.querySelector('strong').textContent = '選擇另一張圖片，或拖到這裡'; input.value = ''; }
+  finally { label.textContent = '選擇另一張圖片，或拖到這裡'; input.value = ''; }
 }
 
 function render(list){
   const top = list[0];
   document.getElementById('topZh').textContent = top.label_zh;
   document.getElementById('topEn').textContent = top.label;
-  document.getElementById('conf').textContent = '可能性 ' + (top.probability*100).toFixed(1) + '%';
+  document.getElementById('conf').textContent = '可能性 ' + (top.probability*100).toFixed(1) + '%　｜　' + top.model;
   const bars = document.getElementById('bars'); bars.innerHTML = '';
   list.forEach((r, i) => {
     const li = document.createElement('li'); if (i === 0) li.className = 'first';
@@ -70,8 +70,6 @@ function render(list){
     bars.appendChild(li);
   });
   result.classList.remove('hidden');
-  result.after(drop);   // 新增：把上傳框搬到結果下方
 }
-
 </script>
 {% endblock %}
