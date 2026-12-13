@@ -9,7 +9,16 @@ import joblib
 import numpy as np
 from PIL import Image, ImageOps
 
-from improve_recycling import describe  # 沿用 improve_recycling.py 的特徵擷取
+import importlib.util
+
+def _load_describe():
+    path = Path(__file__).resolve().parent / "影像辨識改善工程最高%數.py"
+    spec = importlib.util.spec_from_file_location("improve_recycling", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)  # 檔案內的下載與訓練只在直接執行時才會跑
+    return module.describe
+
+describe = _load_describe()
 
 BASE_DIR = Path(__file__).resolve().parent
 SEARCH_DIRS = [BASE_DIR, BASE_DIR / "models"]
