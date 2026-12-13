@@ -41,7 +41,8 @@ input.addEventListener('change', () => { if (input.files[0]) run(input.files[0])
 async function run(file){
   errBox.classList.add('hidden');
   if (!file.type.startsWith('image/')) return showError('請選擇圖片檔案');
-  document.getElementById('preview').src = URL.createObjectURL(file);
+  document.getElementById('conf').textContent =
+  '可能性 ' + (top.probability*100).toFixed(1) + '%　｜　' + top.model;
   const fd = new FormData(); fd.append('image', file);
   drop.querySelector('strong').textContent = '辨識中…';
   try {
