@@ -162,7 +162,7 @@ import numpy as np
 R1 = [R10,R11,R12,R13,R14,R15,R22]
 R2 = [R10,R22,R21,R221,R222,R223,R224,R225,R226,R227]
 R3 = [R10,R20,R31,R32,R33,R34,R35,R36,R37]
-for i in R3:
+for i in R2:
     r2 = np.array(i, dtype=float)
     total = len(r2)
     print(total)

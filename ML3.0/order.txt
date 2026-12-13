@@ -33,8 +33,9 @@ lag*4 => lag*4 + feature*5 => lag*4 + feature-A/B/C
 2. ML1.0 => ML2.2 => ML2.1 => ML2.2.1~2.2.7
 lag*4 => lag*12 => lag*12 + feature*5 => lag*12 + feature-A/B/C
 
-3. ML1.0 => ML1.1~1.5 => ML2.2
+3. ML1.0 => ML1.1~1.5 => ML2.2(1.6)
 lag*4 => lag1,2 => lag1~4 => lag1~6 => lag1~8 => lag1~10 => lag*12
+
 compare different data cause ending
 
 #LSTM
